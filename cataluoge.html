@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <title>الشرق الأدنى WPC – الكتالوج</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/apple-icon.png">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
+                <img src="assets/img/logo.png" alt="Al Sharq Al Adna WPC" height="40">
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
+                <div class="flex-fill">
+                    <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cataluoge.html">الكتالوج</a></li>
+                        <li class="nav-item"><a class="nav-link" href="gallery.html">معرض الأعمال</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Start WPC Catalogue -->
+    <section id="wpc-catalog" class="container py-5">
+        <div class="d-flex align-items-end gap-3 flex-wrap mb-3">
+            <div class="flex-grow-1">
+                <label class="form-label mb-1">البحث (رمز / اسم)</label>
+                <input id="wpc-search" type="search" class="form-control" placeholder="مثلاً SHD-651 أو رمادي" />
+            </div>
+            <div>
+                <label class="form-label mb-1">عائلة اللون</label>
+                <select id="wpc-color" class="form-select"></select>
+            </div>
+            <div>
+                <label class="form-label mb-1">التشطيب</label>
+                <select id="wpc-finish" class="form-select"></select>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 m-0">الخامات <span id="wpc-count" class="text-muted"></span></h2>
+            <small class="text-muted">انقر على بطاقة لمعاينة الخامة على الباب</small>
+        </div>
+        <div id="wpc-grid" class="row g-3"></div>
+    </section>
+
+    <!-- Modal Preview -->
+    <div class="modal fade" id="wpc-preview" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-bottom pb-3">
+                    <h5 class="modal-title mb-0 me-auto" id="wpc-title">المعاينة</h5>
+                    <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="wpc-door-container rounded wpc-shadow-sm bg-light overflow-hidden position-relative" style="min-height: 400px;">
+                                <img id="wpc-door" class="wpc-door-img" style="display: block; width: 100%; height: 100%; object-fit: contain;" alt="door" />
+                            </div>
+                            <div class="form-text mt-2 text-center">صورة الباب</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ratio ratio-1x1 rounded wpc-shadow-sm bg-light overflow-hidden mb-3">
+                                <img id="wpc-swatch" class="w-100 h-100 object-fit-cover" alt="swatch" />
+                            </div>
+                            <dl class="row g-2 mb-3 small">
+                                <dt class="col-4 text-muted mb-2">الرمز</dt><dd class="col-8 fw-semibold mb-2" id="wpc-code"></dd>
+                                <dt class="col-4 text-muted mb-2">الاسم</dt><dd class="col-8 mb-2" id="wpc-names"></dd>
+                                <dt class="col-4 text-muted mb-2">الفئة</dt><dd class="col-8 mb-2" id="wpc-category"></dd>
+                                <dt class="col-4 text-muted mb-2">التشطيب</dt><dd class="col-8 mb-2" id="wpc-finish-val"></dd>
+                                <dt class="col-4 text-muted mb-2">عائلة اللون</dt><dd class="col-8 mb-2" id="wpc-color-val"></dd>
+                                <dt class="col-4 text-muted mb-2">المادة</dt><dd class="col-8 mb-2">WPC</dd>
+                            </dl>
+                            <div class="d-flex gap-2 mt-3">
+                                <button id="wpc-copy-link" class="btn btn-outline-secondary btn-sm flex-fill">نسخ الرابط</button>
+                                <a href="catalog.pdf" download="كتالوج-WPC.pdf" class="btn btn-dark btn-sm flex-fill">تحميل الكتالوج</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Brands -->
+    <section class="bg-light py-5">
+        <div class="container my-4">
+            <div class="row text-center py-3">
+                <div class="col-lg-6 m-auto">
+                    <h1 class="h1">صناعة سعودية 100%</h1>
+                    <p>
+                        منتجاتنا مصنوعة من مواد عالية الجودةمن سابك  تضمن مقاومة فائقة للرطوبة، الحشرات، والتآكل
+                    </p>
+                </div>
+                <div class="col-lg-9 m-auto tempaltemo-carousel">
+                    <div class="row d-flex flex-row">
+                        <!--Controls-->
+                        <div class="col-1 align-self-center">
+                            <a class="h1" href="#templatemo-slide-brand" role="button" data-bs-slide="prev">
+                                <i class="text-light fas fa-chevron-left"></i>
+                            </a>
+                        </div>
+                        <!--End Controls-->
+
+                        <!--Carousel Wrapper-->
+                        <div class="col">
+                            <div class="carousel slide carousel-multi-item pt-2 pt-md-0" id="templatemo-slide-brand" data-bs-ride="carousel">
+                                <!--Slides-->
+                                <div class="carousel-inner product-links-wap" role="listbox">
+
+                                    <!--First slide-->
+                                    <div class="carousel-item active">
+                                        <div class="row">
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_01.png" alt="Brand Logo"></a>
+                                            </div>
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_02.png" alt="Brand Logo"></a>
+                                            </div>
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_03.png" alt="Brand Logo"></a>
+                                            </div>
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_04.png" alt="Brand Logo"></a>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <!--End First slide-->
+
+                                    <!--Second slide-->
+                                    <div class="carousel-item">
+                                        <div class="row">
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_05.png" alt="Brand Logo"></a>
+                                            </div>
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_01.png" alt="Brand Logo"></a>
+                                            </div>
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_02.png" alt="Brand Logo"></a>
+                                            </div>
+                                            <div class="col-3 p-md-5">
+                                                <a href="#"><img class="img-fluid brand-img" src="assets/img/brand_03.png" alt="Brand Logo"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Second slide-->
+
+                                </div>
+                                <!--End Slides-->
+                            </div>
+                        </div>
+                        <!--End Carousel Wrapper-->
+
+                        <!--Controls-->
+                        <div class="col-1 align-self-center">
+                            <a class="h1" href="#templatemo-slide-brand" role="button" data-bs-slide="next">
+                                <i class="text-light fas fa-chevron-right"></i>
+                            </a>
+                        </div>
+                        <!--End Controls-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Brands-->
+
+
+
+    <!-- Start Footer -->
+    <footer class="bg-dark" id="tempaltemo_footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">مصنع الشرق الأدنى للتصنيع</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt fa-fw"></i>
+                            المملكة العربية السعودية | جدة | المدينة الصناعية الثالثة
+                        </li>
+                        <li>
+                            <i class="fa fa-phone fa-fw"></i>
+                            <a class="text-decoration-none" href="tel:+9665507232222">+9665507232222</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope fa-fw"></i>
+                            <a class="text-decoration-none" href="mailto:alsharqfactory@outlook.sa">alsharqfactory@outlook.sa</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">المنتجات</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="doors.html">الأبواب</a></li>
+                        <li><a class="text-decoration-none" href="#">تكسيات ديكور</a></li>
+                        <li><a class="text-decoration-none" href="#"> قطاعات ديكور</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">معلومات إضافية</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="index.html">الرئيسية</a></li>
+                        <li><a class="text-decoration-none" href="about.html">من نحن</a></li>
+                        <li><a class="text-decoration-none" href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="row text-light mb-4">
+                <div class="col-12 mb-3">
+                    <div class="w-100 my-3 border-top border-light"></div>
+                </div>
+                <div class="col-auto me-auto">
+                    <ul class="list-inline text-left footer-icons">
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="http://facebook.com/"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.instagram.com/"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://x.com/alsharqfactory?lang=ar"><i class="fab fa-twitter fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.linkedin.com/"><i class="fab fa-linkedin fa-lg fa-fw"></i></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-auto">
+                    <a href="https://wa.me/9665507232222" target="_blank" class="btn btn-success text-light mb-2">
+                        <i class="fab fa-whatsapp ms-3"></i>تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-100 bg-black py-3">
+            <div class="container">
+                <div class="row pt-2">
+                    <div class="col-12">
+                        <p class="text-left text-light">
+                            حقوق النشر &copy; 2021 اسم الشركة 
+                            | صمم بواسطة <a rel="sponsored" href="https://www.facebook.com/profile.php?id=61564471582040" target="_blank">جو-Go</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <!-- End Footer -->
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+    (function(){
+        const TEXTURES=[
+          {code:'SHD-593',name_en:'Light Beige Wood',category:'Wood',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-599',name_en:'Beige Wood',category:'Wood',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-600',name_en:'Grey Beige Wood',category:'Wood',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-601',name_en:'Dark Grey Wood',category:'Wood',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-603',name_en:'Brown Wood',category:'Wood',finish:'Matt',color_family:'Brown'},
+          {code:'SHD-605',name_en:'Beige Grey Wood',category:'Wood',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-606',name_en:'Dark Grey Wood',category:'Wood',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-611',name_en:'Black Solid',category:'Solid',finish:'Matt',color_family:'Black'},
+          {code:'SHD-612',name_en:'Grey Grooved',category:'Grooved',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-621',name_en:'Light Beige Grooved',category:'Grooved',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-630',name_en:'Light Beige Wood',category:'Wood',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-638',name_en:'Reddish Brown Wood',category:'Wood',finish:'Matt',color_family:'Brown'},
+          {code:'SHD-651',name_en:'Beige Wood',category:'Wood',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-666',name_en:'Grey Leather',category:'Leather',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-674',name_en:'White Solid',category:'Solid',finish:'Matt',color_family:'White'},
+          {code:'SHD-696',name_en:'Beige Solid',category:'Solid',finish:'Matt',color_family:'Beige'},
+          {code:'SHD-806',name_en:'Light Brown Wood',category:'Wood',finish:'Matt',color_family:'Brown'},
+          {code:'SHD-808',name_en:'Light Grey Wood',category:'Wood',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-818',name_en:'Light Grey Fabric',category:'Fabric',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-820',name_en:'Grey Stone',category:'Stone',finish:'Matt',color_family:'Grey'},
+          {code:'SHD-1026',name_en:'Dark Brown Wood',category:'Wood',finish:'Matt',color_family:'Brown'}
+        ];
+        const COLORS=['All','Brown','Grey','Black','Beige','White'];
+        const FINISHES=['All','Matt','Glossy'];
+        const COLOR_LABELS={All:'الكل',Brown:'بني',Grey:'رمادي',Black:'أسود',Beige:'بيج',White:'أبيض'};
+        const FINISH_LABELS={All:'الكل',Matt:'مطفي',Glossy:'لامع'};
+        const CATEGORY_LABELS={Wood:'خشبي',Stone:'حجري',Solid:'سادة',Leather:'جلدي',Fabric:'قماشي',Grooved:'محزز'};
+        const byId=id=>document.getElementById(id);
+        const grid=byId('wpc-grid'),search=byId('wpc-search'),colorSel=byId('wpc-color'),finishSel=byId('wpc-finish');
+        COLORS.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=COLOR_LABELS[c]||c;colorSel.appendChild(o)});
+        FINISHES.forEach(f=>{let o=document.createElement('option');o.value=f;o.textContent=FINISH_LABELS[f]||f;finishSel.appendChild(o)});
+        let state={q:'',color:'All',finish:'All',code:''};
+        function setImageWithFallback(imgEl, urls){
+            if(!urls||!urls.length){
+                imgEl.style.opacity='0';
+                imgEl.src='';
+                return;
+            }
+            const [first,...rest]=urls;
+            // Reset opacity and handlers
+            imgEl.style.opacity='0';
+            imgEl.onerror=null;
+            imgEl.onload=null;
+            
+            // Set error handler before setting src
+            imgEl.onerror=()=>{
+                imgEl.onerror=null;
+                imgEl.onload=null;
+                if(rest.length>0){
+                    setImageWithFallback(imgEl,rest);
+                }else{
+                    imgEl.style.opacity='0';
+                    imgEl.src='';
+                }
+            };
+            
+            // Set load handler
+            imgEl.onload=()=>{
+                imgEl.style.transition='opacity 0.3s';
+                imgEl.style.opacity='1';
+            };
+            
+            // Set src - browser will trigger onload if cached, onerror if missing
+            imgEl.src=first;
+            
+            // Check if image is already loaded (cached) - some browsers may not fire onload immediately
+            if(imgEl.complete && imgEl.naturalHeight !== 0){
+                setTimeout(()=>{
+                    if(imgEl.complete && imgEl.naturalHeight !== 0){
+                        imgEl.style.transition='opacity 0.3s';
+                        imgEl.style.opacity='1';
+                    }
+                }, 0);
+            }
+        }
+        function render(){
+            const items=TEXTURES.filter(t=>{
+                const q=state.q.toLowerCase();
+                const matchQ=!q||t.code.toLowerCase().includes(q)||t.name_en.toLowerCase().includes(q)||t.color_family.toLowerCase().includes(q);
+                const matchC=state.color==='All'||t.color_family===state.color;
+                const matchF=state.finish==='All'||t.finish===state.finish;
+                return matchQ&&matchC&&matchF;
+            });
+            byId('wpc-count').textContent=`(${items.length})`;
+            grid.innerHTML='';
+            items.forEach(t=>{
+                const col=document.createElement('div');col.className='col-12 col-sm-6 col-md-4 col-lg-3';
+                col.innerHTML=`<button class="wpc-card w-100 text-start border-0 p-0" data-code="${t.code}">
+                    <div class="p-3 pb-2"><div class="wpc-swatch rounded overflow-hidden"><img src="assets/img/swatch/${t.code}.jpg" alt="${t.code}" class="w-100 h-100 object-fit-cover"/></div></div>
+                    <div class="border-top px-3 pt-3 pb-3"><div class="d-flex justify-content-between align-items-start mb-2"><div class="flex-grow-1 me-2"><div class="fw-semibold mb-1">${t.code}</div><div class="small text-muted">${t.name_en}</div></div><span class="wpc-badge flex-shrink-0">${FINISH_LABELS[t.finish]||t.finish}</span></div><div class="small text-muted">${CATEGORY_LABELS[t.category]||t.category} · ${COLOR_LABELS[t.color_family]||t.color_family}</div></div></button>`;
+                grid.appendChild(col);
+            });
+            grid.querySelectorAll('.wpc-card').forEach(btn=>btn.addEventListener('click',()=>openPreview(btn.dataset.code)));
+        }
+        function openPreview(code){
+            const t=TEXTURES.find(x=>x.code===code);if(!t)return;
+            byId('wpc-title').textContent=`${t.code} — ${t.name_en}`;
+            const doorEl=byId('wpc-door');
+            const swatchEl=byId('wpc-swatch');
+            // ✅ Correct fallbacks: use base-door.jpg located under assets/img/door/
+            const doorUrls=[
+                `assets/img/door/${t.code}.jpg`,
+                `assets/img/door/${t.code}.jpeg`,
+                `assets/img/door/${t.code}.webp`,
+                `assets/img/door/base-door.jpg`,
+                'assets/img/product_single_01.jpg'
+            ];
+            setImageWithFallback(doorEl,doorUrls);
+            const swatchUrls=[
+                `assets/img/swatch/${t.code}.jpg`,
+                `assets/img/swatch/${t.code}.jpeg`,
+                `assets/img/swatch/${t.code}.webp`,
+                `assets/img/door/${t.code}.jpg`,
+                'assets/img/product_single_01.jpg'
+            ];
+            setImageWithFallback(swatchEl,swatchUrls);
+            byId('wpc-code').textContent=t.code;
+            byId('wpc-names').textContent=t.name_en;
+            byId('wpc-category').textContent=CATEGORY_LABELS[t.category]||t.category;
+            byId('wpc-finish-val').textContent=FINISH_LABELS[t.finish]||t.finish;
+            byId('wpc-color-val').textContent=COLOR_LABELS[t.color_family]||t.color_family;
+            new bootstrap.Modal(byId('wpc-preview')).show();
+        }
+        byId('wpc-copy-link').addEventListener('click',()=>{navigator.clipboard.writeText(location.href);byId('wpc-copy-link').textContent='تم النسخ!';setTimeout(()=>byId('wpc-copy-link').textContent='نسخ الرابط',1200)});
+        search.addEventListener('input',()=>{state.q=search.value;render()});
+        colorSel.addEventListener('change',()=>{state.color=colorSel.value;render()});
+        finishSel.addEventListener('change',()=>{state.finish=finishSel.value;render()});
+        render();
+    })();
+    </script>
+</body>
+</html>
